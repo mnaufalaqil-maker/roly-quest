@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dqrerfwoiyc6q"]
+
+[ext_resource type="Script" uid="uid://cs6hpbafafwkg" path="res://scripts/kill_zone.gd" id="1_kill"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kill"]
+size = Vector2(3840, 100)
+
+[node name="RespawnZone" type="Node2D" unique_id=1837388502]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=395821717]
+position = Vector2(224, 608)
+
+[node name="KillZone" type="Area2D" parent="." unique_id=924526309]
+position = Vector2(1920, 820)
+script = ExtResource("1_kill")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=1077215998]
+shape = SubResource("RectangleShape2D_kill")
+
+[connection signal="body_entered" from="KillZone" to="KillZone" method="_on_body_entered"]

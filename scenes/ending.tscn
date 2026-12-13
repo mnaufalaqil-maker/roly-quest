@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://ck50uu1inym4k"]
+
+[ext_resource type="PackedScene" path="res://scenes/background.tscn" id="1_bg"]
+[ext_resource type="Script" uid="uid://bbiebnyvidubk" path="res://scripts/ending.gd" id="2_ending"]
+[ext_resource type="Texture2D" uid="uid://cnah70cm2y4am" path="res://assets/ui/panel.png" id="3_panel"]
+[ext_resource type="Texture2D" uid="uid://cyow5go0pcnwl" path="res://assets/ui/button_normal.png" id="4_btn_normal"]
+[ext_resource type="Texture2D" uid="uid://17goajpvxfc6" path="res://assets/ui/button_hover.png" id="5_btn_hover"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_panel"]
+atlas = ExtResource("3_panel")
+region = Rect2(124, 73, 1128, 624)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_normal"]
+atlas = ExtResource("4_btn_normal")
+region = Rect2(124, 189, 1128, 390)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_hover"]
+atlas = ExtResource("5_btn_hover")
+region = Rect2(124, 189, 1128, 390)
+
+[node name="Ending" type="Control" unique_id=1461572554]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ending")
+
+[node name="Background" parent="." unique_id=1271670888 instance=ExtResource("1_bg")]
+z_index = -1
+
+[node name="Panel" type="TextureRect" parent="." unique_id=1621382315]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 183.0
+offset_right = 960.0
+offset_bottom = 537.0
+texture = SubResource("AtlasTexture_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Panel" unique_id=1265465787]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 36.0
+offset_right = 600.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 48
+text = "Selamat!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Panel" unique_id=1815421090]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 110.0
+offset_right = 600.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Kamu menamatkan Roly Quest."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="Panel" unique_id=1964735920]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 210.0
+offset_right = 460.0
+offset_bottom = 294.0
+texture_normal = SubResource("AtlasTexture_btn_normal")
+texture_hover = SubResource("AtlasTexture_btn_hover")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel/MenuButton" unique_id=1799130122]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "Menu Utama"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Panel/MenuButton" to="." method="_on_menu_pressed"]

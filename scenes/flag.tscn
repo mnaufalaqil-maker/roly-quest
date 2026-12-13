@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c4lq2fav0rnvu"]
+
+[ext_resource type="Texture2D" uid="uid://v7jgveivnydh" path="res://assets/flag.png" id="1_flag"]
+[ext_resource type="Script" uid="uid://biytyf2geolga" path="res://scripts/flag.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flag"]
+size = Vector2(64, 110)
+
+[node name="Flag" type="Area2D" unique_id=1665736267]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2128478785]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_flag")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1283877547]
+position = Vector2(-46.4, -116)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_flag")
+centered = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

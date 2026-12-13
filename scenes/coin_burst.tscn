@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://xmnaocrdvury"]
+
+[ext_resource type="Texture2D" uid="uid://do5g7a2tw7mg8" path="res://assets/coin.png" id="1_coin"]
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="CoinBurst" type="CPUParticles2D" unique_id=1420238746]
+emitting = false
+amount = 10
+texture = ExtResource("1_coin")
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+spread = 360.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 40.0
+initial_velocity_max = 70.0
+scale_amount_min = 0.04
+scale_amount_max = 0.08
+color = Color(1.7306008, 1.4584714, 0.7681917, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[connection signal="finished" from="." to="." method="queue_free"]

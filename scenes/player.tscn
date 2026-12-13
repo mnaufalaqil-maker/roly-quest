@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://de6mj7minsjwi"]
+
+[ext_resource type="Texture2D" uid="uid://cs71yovmv8ojd" path="res://assets/ball_idle.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bblmdsxg3ovh" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5q0yg"]
+radius = 32.0
+
+[node name="Player" type="CharacterBody2D" unique_id=920040174]
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=950553037]
+shape = SubResource("CircleShape2D_5q0yg")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=50162657]
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("1_3vyb7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1879423433]
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0

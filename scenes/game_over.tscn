@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://m0nmlkqra4tt"]
+
+[ext_resource type="Script" uid="uid://dr6waywhgxdmf" path="res://scripts/game_over.gd" id="1_game_over"]
+[ext_resource type="Texture2D" uid="uid://cnah70cm2y4am" path="res://assets/ui/panel.png" id="2_panel"]
+[ext_resource type="Texture2D" uid="uid://cyow5go0pcnwl" path="res://assets/ui/button_normal.png" id="3_btn_normal"]
+[ext_resource type="Texture2D" uid="uid://17goajpvxfc6" path="res://assets/ui/button_hover.png" id="4_btn_hover"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_panel"]
+atlas = ExtResource("2_panel")
+region = Rect2(124, 73, 1128, 624)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = SubResource("AtlasTexture_panel")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_normal"]
+atlas = ExtResource("3_btn_normal")
+region = Rect2(124, 189, 1128, 390)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_hover"]
+atlas = ExtResource("4_btn_hover")
+region = Rect2(124, 189, 1128, 390)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+texture = SubResource("AtlasTexture_btn_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_hover"]
+texture = SubResource("AtlasTexture_btn_hover")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1445470855 groups=["game_over_screen"]]
+layer = 3
+visible = false
+script = ExtResource("1_game_over")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="Panel" parent="." unique_id=1916102004]
+offset_left = 360.0
+offset_top = 150.0
+offset_right = 920.0
+offset_bottom = 570.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+
+[node name="TitleLabel" type="Label" parent="Panel" unique_id=1685746637]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 56.0
+offset_right = 520.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReasonLabel" type="Label" parent="Panel" unique_id=1806006474]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 132.0
+offset_right = 520.0
+offset_bottom = 168.0
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ulangi" type="Button" parent="Panel" unique_id=1212559613]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 300.0
+offset_right = 400.0
+offset_bottom = 372.0
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_focus_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "Ulangi"
+
+[connection signal="pressed" from="Panel/Ulangi" to="." method="_on_ulangi_pressed"]

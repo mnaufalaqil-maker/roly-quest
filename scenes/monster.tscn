@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cog2g60q4v64h"]
+
+[ext_resource type="Script" uid="uid://csbp5w7rd7g8q" path="res://scripts/monster.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bbpd7yqji7wth" path="res://assets/monster_low.png" id="2_low"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_monster"]
+size = Vector2(48, 40)
+
+[node name="Monster" type="Area2D" unique_id=1562161442]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=565085919]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_monster")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1204263247]
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("2_low")
+offset = Vector2(0, -84.5)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

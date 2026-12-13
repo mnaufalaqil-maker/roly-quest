@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bmhofd5qausok"]
+
+[ext_resource type="PackedScene" path="res://scenes/background.tscn" id="1_bg"]
+[ext_resource type="Script" uid="uid://bgv30ex4wqkw4" path="res://scripts/level_builder.gd" id="1_builder"]
+[ext_resource type="PackedScene" uid="uid://de6mj7minsjwi" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://dqrerfwoiyc6q" path="res://scenes/respawn_zone.tscn" id="1_respawn"]
+[ext_resource type="TileSet" uid="uid://cjrdhow8co6p0" path="res://scenes/level1_tileset.tres" id="1_tileset"]
+[ext_resource type="PackedScene" uid="uid://cte1hdijox7m1" path="res://scenes/level_complete.tscn" id="6_pa8r4"]
+[ext_resource type="PackedScene" uid="uid://c4lq2fav0rnvu" path="res://scenes/flag.tscn" id="7_15mv3"]
+[ext_resource type="PackedScene" uid="uid://chun1ngp6vrvk" path="res://scenes/spike.tscn" id="8_15mv3"]
+[ext_resource type="PackedScene" uid="uid://bmoe0ts1rsuy4" path="res://scenes/coin.tscn" id="9_coin"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="10_hud"]
+[ext_resource type="PackedScene" uid="uid://m0nmlkqra4tt" path="res://scenes/game_over.tscn" id="11_2os1m"]
+[ext_resource type="PackedScene" uid="uid://cog2g60q4v64h" path="res://scenes/monster.tscn" id="12_go7sj"]
+
+[node name="Level1" type="Node2D" unique_id=1337244158]
+
+[node name="Background" parent="." unique_id=324366057 instance=ExtResource("1_bg")]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=586169497]
+tile_set = ExtResource("1_tileset")
+script = ExtResource("1_builder")
+level_map = Array[String](["............................................................", "............................................................", "............................................................", "............................................................", "............................................................", "............................................................", ".................................CCC........................", "...............................LGGGGGR......................", "................CC......C..LGR.........C....................", "...P..C.C.C............LGR..............................F...", "LGGGGGGGGGGGGGGR..LGGGGGGGGGGGGGGGGGGR...LGGGGGGGGGGGGGGGGGR", "DDDDDDDDDDDDDDDD..DDDDDDDDDDDDDDDDDDDD...DDDDDDDDDDDDDDDDDDD"])
+
+[node name="Player" parent="." unique_id=546031141 instance=ExtResource("1_player")]
+position = Vector2(224, 608)
+
+[node name="Camera2D" parent="Player" index="2" unique_id=1879423433]
+limit_right = 3840
+
+[node name="RespawnZone" parent="." unique_id=2143198861 instance=ExtResource("1_respawn")]
+
+[node name="LevelComplete" parent="." unique_id=1433714646 instance=ExtResource("6_pa8r4")]
+
+[node name="Flag" parent="." unique_id=1665736267 instance=ExtResource("7_15mv3")]
+position = Vector2(3680, 640)
+next_level_path = "res://scenes/level_2.tscn"
+
+[node name="Spike" parent="." unique_id=65568626 instance=ExtResource("8_15mv3")]
+position = Vector2(1344, 635)
+
+[node name="Spike" parent="Spike" unique_id=400525241 instance=ExtResource("8_15mv3")]
+visible = false
+position = Vector2(3200, 670)
+
+[node name="HUD" parent="." unique_id=368713841 instance=ExtResource("10_hud")]
+
+[node name="Coin1" parent="." unique_id=1418411167 instance=ExtResource("9_coin")]
+position = Vector2(416, 608)
+
+[node name="Coin2" parent="." unique_id=904050206 instance=ExtResource("9_coin")]
+position = Vector2(544, 608)
+
+[node name="Coin3" parent="." unique_id=1112637349 instance=ExtResource("9_coin")]
+position = Vector2(672, 608)
+
+[node name="Coin4" parent="." unique_id=1530563126 instance=ExtResource("9_coin")]
+position = Vector2(1056, 544)
+
+[node name="Coin5" parent="." unique_id=1915895037 instance=ExtResource("9_coin")]
+position = Vector2(1120, 544)
+
+[node name="Coin6" parent="." unique_id=512104687 instance=ExtResource("9_coin")]
+position = Vector2(1568, 544)
+
+[node name="Coin7" parent="." unique_id=17027167 instance=ExtResource("9_coin")]
+position = Vector2(2568, 547)
+
+[node name="Coin8" parent="." unique_id=1984666835 instance=ExtResource("9_coin")]
+position = Vector2(2144, 416)
+
+[node name="Coin9" parent="." unique_id=2062353548 instance=ExtResource("9_coin")]
+position = Vector2(2208, 416)
+
+[node name="Coin10" parent="." unique_id=2104902003 instance=ExtResource("9_coin")]
+position = Vector2(2272, 416)
+
+[node name="GameOver" parent="." unique_id=1445470855 instance=ExtResource("11_2os1m")]
+
+[node name="Monster" parent="." unique_id=1562161442 instance=ExtResource("12_go7sj")]
+position = Vector2(800, 640)
+bob_height = 0.0
+patrol_distance = 150.0
+
+[editable path="Player"]

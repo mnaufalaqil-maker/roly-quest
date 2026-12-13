@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://7am2am70oolc"]
+
+[ext_resource type="PackedScene" path="res://scenes/background.tscn" id="1_hey2k"]
+[ext_resource type="TileSet" uid="uid://cjrdhow8co6p0" path="res://scenes/level1_tileset.tres" id="2_172wr"]
+[ext_resource type="Script" uid="uid://bgv30ex4wqkw4" path="res://scripts/level_builder.gd" id="3_g2hoc"]
+[ext_resource type="PackedScene" uid="uid://de6mj7minsjwi" path="res://scenes/player.tscn" id="4_fldb1"]
+[ext_resource type="PackedScene" uid="uid://dqrerfwoiyc6q" path="res://scenes/respawn_zone.tscn" id="5_guvtl"]
+[ext_resource type="PackedScene" uid="uid://cte1hdijox7m1" path="res://scenes/level_complete.tscn" id="6_igmy8"]
+[ext_resource type="PackedScene" uid="uid://c4lq2fav0rnvu" path="res://scenes/flag.tscn" id="7_wdtqu"]
+[ext_resource type="PackedScene" uid="uid://chun1ngp6vrvk" path="res://scenes/spike.tscn" id="8_7qsfm"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="9_bv48q"]
+[ext_resource type="PackedScene" uid="uid://bmoe0ts1rsuy4" path="res://scenes/coin.tscn" id="10_k22d5"]
+[ext_resource type="PackedScene" uid="uid://m0nmlkqra4tt" path="res://scenes/game_over.tscn" id="11_k6a82"]
+[ext_resource type="PackedScene" uid="uid://cog2g60q4v64h" path="res://scenes/monster.tscn" id="12_monster"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kill_6400"]
+size = Vector2(6400, 100)
+
+[node name="Level2" type="Node2D" unique_id=1337244158]
+
+[node name="Background" parent="." unique_id=324366057 instance=ExtResource("1_hey2k")]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=586169497]
+tile_set = ExtResource("2_172wr")
+script = ExtResource("3_g2hoc")
+level_map = Array[String](["....................................................................................................", "....................................................................................................", "....................................................................................................", "....................................................................................................", "....................................................................................................", "....................................................................................................", "....................................................................................................", "....................................................................................................", ".........................LGR........................................................................", "...P................LGR.......LGGGR.......................................LGR....................F..", "LGGGGGGGGGGGGGGGGR.................LGGGGGGGGGGGGGGGGGGGGGGGGGGGGR...LGGGGGGGGGGGGGR...LGGGGGGGGGGGGR", "DDDDDDDDDDDDDDDDDD.................DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...DDDDDDDDDDDDDDD...DDDDDDDDDDDDDD"])
+
+[node name="Player" parent="." unique_id=546031141 instance=ExtResource("4_fldb1")]
+position = Vector2(224, 608)
+
+[node name="Camera2D" parent="Player" index="2" unique_id=1879423433]
+limit_right = 6400
+
+[node name="RespawnZone" parent="." unique_id=2143198861 instance=ExtResource("5_guvtl")]
+
+[node name="KillZone" parent="RespawnZone" index="1" unique_id=924526309]
+position = Vector2(3200, 820)
+
+[node name="CollisionShape2D" parent="RespawnZone/KillZone" index="0" unique_id=1077215998]
+shape = SubResource("RectangleShape2D_kill_6400")
+
+[node name="LevelComplete" parent="." unique_id=1433714646 instance=ExtResource("6_igmy8")]
+
+[node name="Flag" parent="." unique_id=-2094967295 instance=ExtResource("7_wdtqu")]
+position = Vector2(6240, 640)
+next_level_path = "res://scenes/ending.tscn"
+
+[node name="Coin1" parent="." unique_id=-2094967294 instance=ExtResource("10_k22d5")]
+position = Vector2(640, 480)
+
+[node name="Coin2" parent="." unique_id=-2094967293 instance=ExtResource("10_k22d5")]
+position = Vector2(1216, 480)
+
+[node name="Coin3" parent="." unique_id=-2094967292 instance=ExtResource("10_k22d5")]
+position = Vector2(1376, 480)
+
+[node name="Coin4" parent="." unique_id=-2094967291 instance=ExtResource("10_k22d5")]
+position = Vector2(1696, 416)
+
+[node name="Coin5" parent="." unique_id=-2094967290 instance=ExtResource("10_k22d5")]
+position = Vector2(2080, 480)
+
+[node name="Coin6" parent="." unique_id=-2094967289 instance=ExtResource("10_k22d5")]
+position = Vector2(3100, 544)
+
+[node name="Coin7" parent="." unique_id=-2094967288 instance=ExtResource("10_k22d5")]
+position = Vector2(3400, 480)
+
+[node name="Coin8" parent="." unique_id=-2094967287 instance=ExtResource("10_k22d5")]
+position = Vector2(3552, 544)
+
+[node name="Coin9" parent="." unique_id=-2094967270 instance=ExtResource("10_k22d5")]
+position = Vector2(4250, 480)
+
+[node name="Coin10" parent="." unique_id=-2094967269 instance=ExtResource("10_k22d5")]
+position = Vector2(4800, 416)
+
+[node name="Coin11" parent="." unique_id=-2094967268 instance=ExtResource("10_k22d5")]
+position = Vector2(5400, 480)
+
+[node name="Coin12" parent="." unique_id=-2094967267 instance=ExtResource("10_k22d5")]
+position = Vector2(5900, 480)
+
+[node name="Spike1" parent="." unique_id=-2094967286 instance=ExtResource("8_7qsfm")]
+position = Vector2(640, 640)
+
+[node name="Spike2" parent="." unique_id=-2094967285 instance=ExtResource("8_7qsfm")]
+position = Vector2(2080, 576)
+
+[node name="Spike3" parent="." unique_id=-2094967284 instance=ExtResource("8_7qsfm")]
+position = Vector2(3400, 640)
+
+[node name="Spike4" parent="." unique_id=-2094967283 instance=ExtResource("8_7qsfm")]
+position = Vector2(1216, 720)
+
+[node name="Spike5" parent="." unique_id=-2094967282 instance=ExtResource("8_7qsfm")]
+position = Vector2(1344, 720)
+
+[node name="Spike6" parent="." unique_id=-2094967281 instance=ExtResource("8_7qsfm")]
+position = Vector2(1472, 720)
+
+[node name="Spike7" parent="." unique_id=-2094967280 instance=ExtResource("8_7qsfm")]
+position = Vector2(1600, 720)
+
+[node name="Spike8" parent="." unique_id=-2094967279 instance=ExtResource("8_7qsfm")]
+position = Vector2(1728, 720)
+
+[node name="Spike9" parent="." unique_id=-2094967278 instance=ExtResource("8_7qsfm")]
+position = Vector2(1856, 720)
+
+[node name="Spike10" parent="." unique_id=-2094967277 instance=ExtResource("8_7qsfm")]
+position = Vector2(1984, 720)
+
+[node name="Spike11" parent="." unique_id=-2094967276 instance=ExtResource("8_7qsfm")]
+position = Vector2(2112, 720)
+
+[node name="Spike12" parent="." unique_id=-2094967272 instance=ExtResource("8_7qsfm")]
+position = Vector2(5100, 640)
+
+[node name="Spike13" parent="." unique_id=-2094967271 instance=ExtResource("8_7qsfm")]
+position = Vector2(5700, 640)
+
+[node name="Monster" parent="." unique_id=-2094967275 instance=ExtResource("12_monster")]
+position = Vector2(3000, 640)
+bob_height = 0.0
+patrol_distance = 200.0
+
+[node name="Monster2" parent="." unique_id=-2094967274 instance=ExtResource("12_monster")]
+position = Vector2(4600, 640)
+bob_height = 0.0
+patrol_distance = 80.0
+
+[node name="Monster3" parent="." unique_id=-2094967273 instance=ExtResource("12_monster")]
+position = Vector2(5900, 640)
+bob_height = 0.0
+patrol_distance = 150.0
+
+[node name="HUD" parent="." unique_id=368713841 instance=ExtResource("9_bv48q")]
+time_limit = 45.0
+
+[node name="GameOver" parent="." unique_id=1445470855 instance=ExtResource("11_k6a82")]
+
+[editable path="Player"]
+[editable path="RespawnZone"]
